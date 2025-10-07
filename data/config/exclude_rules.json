@@ -1,0 +1,25 @@
+{
+  "global_excludes": [
+    "ice",
+    "water",
+    "club soda",
+    "soda water",
+    "tonic water",
+    "ginger ale",
+    "ginger beer",
+    "cola",
+    "sprite",
+    "7-up",
+    "orange soda",
+    "lemon soda",
+    "lime soda"
+  ],
+  "category_excludes": {
+    "juices": ["ice", "water", "club soda", "soda water"],
+    "spirits": ["ice", "water", "club soda", "soda water", "tonic water"],
+    "syrups": ["ice", "water", "club soda", "soda water"],
+    "liqueurs": ["ice", "water", "club soda", "soda water"]
+  },
+  "similarity_threshold": 0.1,
+  "min_chem_overlap": 0.05
+}

@@ -1,0 +1,38 @@
+{
+  "stages": {
+    "gold": {
+      "cmd": "python scraper/src/data/merge_sources.py",
+      "deps": [
+        "scraper/src/data/merge_sources.py",
+        "data/interim/cocktaildb_merged.json"
+      ],
+      "outs": [
+        "data/gold/cocktails.json",
+        "data/gold/cocktails_flat.csv"
+      ]
+    },
+    "flavourdb": {
+      "cmd": "python scraper/src/data/import_flavourdb_json.py",
+      "deps": [
+        "scraper/src/data/import_flavourdb_json.py",
+        "data/raw/flavourDB2.json",
+        "data/gold/cocktails_flat.csv"
+      ],
+      "outs": [
+        "data/processed/flavordb_join.json"
+      ]
+    },
+    "embeddings": {
+      "cmd": "python -m src.pipelines.train_embeddings",
+      "deps": [
+        "src/pipelines/train_embeddings.py",
+        "src/models/embeddings/node2vec.py",
+        "data/gold/cocktails.json",
+        "data/processed/flavordb_join.json"
+      ],
+      "outs": [
+        "data/processed/ingredient_vectors.json"
+      ]
+    }
+  }
+}
